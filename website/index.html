@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南京西路咖啡选址智能分析 · 2026 高德空间智能开发者大赛</title>
+<style>
+  :root { --bg:#0a0e1a; --card:rgba(255,255,255,.05); --line:rgba(111,168,255,.25); --txt:#e8eefc; --sub:#8fa3c8; --blue:#4f9dff; --green:#35d49a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--txt); font-family:"Noto Sans CJK SC","PingFang SC",sans-serif; line-height:1.7; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
+  header { padding:64px 0 40px; text-align:center; background:linear-gradient(180deg,rgba(79,157,255,.10),transparent); }
+  .tag { display:inline-block; background:linear-gradient(90deg,#e8503a,#f97a2e); font-size:14px; font-weight:700; padding:6px 18px; border-radius:999px; letter-spacing:2px; }
+  h1 { font-size:clamp(30px,6vw,52px); font-weight:800; margin:22px 0 10px; }
+  h1 span { background:linear-gradient(94deg,var(--blue),var(--green)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:var(--sub); font-size:clamp(15px,3vw,19px); }
+  .cta { margin-top:26px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 26px; border-radius:12px; font-weight:700; text-decoration:none; font-size:15px; }
+  .btn.p { background:linear-gradient(94deg,var(--blue),var(--green)); color:#04122a; }
+  .btn.o { border:1px solid var(--line); color:var(--txt); }
+  .hero img { width:100%; border-radius:16px; border:1px solid var(--line); margin-top:36px; }
+  section { padding:36px 0; }
+  h2 { font-size:clamp(22px,4vw,30px); font-weight:800; margin-bottom:18px; }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .m { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .m b { font-size:36px; font-weight:800; display:block; }
+  .m b small { font-size:18px; }
+  .m span { color:var(--sub); font-size:14px; display:block; margin-top:6px; }
+  .steps { display:grid; gap:12px; }
+  .step { background:var(--card); border-radius:14px; padding:18px 22px; border-left:3px solid var(--green); }
+  .step b { font-size:17px; }
+  .step p { color:var(--sub); font-size:15px; margin-top:4px; }
+  .cardimg { width:100%; border-radius:14px; border:1px solid var(--line); display:block; margin:14px 0; }
+  .top { display:grid; gap:14px; }
+  .t { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 24px; }
+  .t .r { font-size:15px; color:#f9a85c; font-weight:700; }
+  .t .n { font-size:20px; font-weight:700; margin:6px 0; }
+  .t .s { color:var(--sub); font-size:15px; }
+  .note { background:rgba(233,80,58,.08); border:1px solid rgba(249,122,46,.35); border-radius:14px; padding:20px 24px; color:#e9d3c9; font-size:15px; }
+  footer { border-top:1px solid var(--line); margin-top:30px; padding:30px 0 50px; color:var(--sub); font-size:14px; text-align:center; }
+  footer a { color:var(--blue); }
+</style></head><body>
+<header><div class="wrap">
+  <div class="tag">2026 高德空间智能开发者大赛 · V2 图师申报作品</div>
+  <h1>南京西路<span>咖啡选址智能分析</span></h1>
+  <div class="sub">自然语言驱动的「分析 → 决策 → 反向试算」3D 交互沙盘 · 全程零代码</div>
+  <div class="cta">
+    <a class="btn p" href="https://lbsai.amap.com/share/chat/s_d1V9eIyx8T8YcB1q" target="_blank">🖥️ 打开 3D 决策沙盘</a>
+    <a class="btn o" href="https://www.bilibili.com/read/cv54579013" target="_blank">📖 B站完整复盘</a>
+  </div>
+  <div class="hero"><img src="hero.png" alt="作品海报：南京西路咖啡选址智能分析"></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>四项硬指标</h2>
+  <div class="metrics">
+    <div class="m"><b>1,083<small> 家</small></b><span>咖啡门店全量竞争盘点，连锁 × 独立精品双口径</span></div>
+    <div class="m"><b>30<small> 天</small></b><span>100m 网格客流 + 职住人口，262 个热力单元</span></div>
+    <div class="m"><b>12<small> 个</small></b><span>候选片区步行 15 分钟真实路网等时圈</span></div>
+    <div class="m"><b>100<small> %</small></b><span>权重 ±20% 敏感性检验 Top5 重合率</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>方法论：把「我觉得」变成「权重 × 数据」</h2>
+  <div class="steps">
+    <div class="step"><b>① 一句话提问</b><p>「南京西路哪里适合开精品咖啡店？」——分析从一个业务问题开始，而不是从数据开始</p></div>
+    <div class="step"><b>② 交互式口径锁定</b><p>竞品定义 / 分析范围 / 时间窗 / 可达圈规则，五轮确认把分析师 brief 的活交给对话完成</p></div>
+    <div class="step"><b>③ 四维加权评分</b><p>客流 0.40 + 居住人口 0.25 + 竞争空白 0.25 + 可达覆盖 0.10，代理点级排序</p></div>
+    <div class="step"><b>④ 交付可交互沙盘</b><p>点排名看分项贡献拆解；权重实验面板实时重排——静态报告死在印刷那一刻，沙盘活到会议结束</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>核心结论：Top3 机会片区</h2>
+  <div class="top">
+    <div class="t"><div class="r">🥇 TOP 1 · 综合分 0.81</div><div class="n">愚园路 · 申乐大厦片区</div><div class="s">300m 日均客流 25.5 万（核心区前 15%）· 1.5km 居住人口 33.2 万全候选最高 · 圈内仅 15 家咖啡店，低于中位数 18 家</div></div>
+    <div class="t"><div class="r">🥈 TOP 2 · 综合分 0.68</div><div class="n">静安昆仑大酒店片区</div><div class="s">300m 内仅 9 家咖啡——高密度商圈里的罕见密度洼地，酒店 + 社区复合客群</div></div>
+    <div class="t"><div class="r">🥉 TOP 3 · 综合分 0.65</div><div class="n">巨富大厦片区</div><div class="s">客流 21 万、居住 28.3 万，但独立店氛围浓，需产品差异化切入</div></div>
+  </div>
+  <img class="cardimg" src="xhs-3-Top3揭晓.png" alt="Top3 机会片区数据卡">
+  <img class="cardimg" src="xhs-2-竞争版图.png" alt="核心区咖啡门店竞争版图">
+</div></section>
+
+<section><div class="wrap">
+  <h2>诚实的局限声明</h2>
+  <div class="note">候选为 100m 网格「机会片区代理点」，非精确门址，落地前须实地核查铺位、租金与店态（本次无租金/面积数据）；客流与人口为设备口径，网格求和存在跨格重复，不代表去重人数；客流窗口 2026-11-23~12-22，门店快照 2026-12-24；无经营真值，本榜单为先验排序，用于筛「值得先看铺」的候选。</div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>南京西路咖啡选址智能分析</b> · 参赛编号 0e23610b-495e-4f3e-8f6d-d51dfaf1d9cd</p>
+  <p>参赛者：邱振刚（独立开发者）· 平台：<a href="https://lbsai.amap.com" target="_blank">高德千舆·空间智能开放平台</a> · 2026.12.24 提交</p>
+  <p>数据来源：高德开放平台 · 本页为参赛作品展示页</p>
+</div></footer>
+</body></html>
